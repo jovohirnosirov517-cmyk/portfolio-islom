@@ -16,7 +16,7 @@
         }
     </script>
 </head>
-<body class="bg-black text-zinc-100 font-sans antialiased selection:bg-indigo-500 selection:text-white">
+<body class="bg-black text-zinc-100 font-sans antialiased selection:bg-indigo-500 selection:text-white overflow-x-hidden">
 
     <!-- Sticky Header -->
     <header class="sticky top-0 z-50 bg-black/85 backdrop-blur-md border-b border-zinc-800">
@@ -30,7 +30,6 @@
                 <a href="#asosiy-loyiha" class="px-3 py-2 rounded-lg hover:text-white hover:bg-zinc-900 transition">Asosiy loyiha</a>
                 <a href="#men-haqimda" class="px-3 py-2 rounded-lg hover:text-white hover:bg-zinc-900 transition">Men haqimda</a>
                 <a href="#oilam" class="px-3 py-2 rounded-lg hover:text-white hover:bg-zinc-900 transition">Oilam</a>
-                <a href="#guruhdoshlarim" class="px-3 py-2 rounded-lg hover:text-white hover:bg-zinc-900 transition">Guruhdoshlarim</a>
                 <a href="#aloqa" class="ml-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white transition">Aloqa</a>
             </nav>
 
@@ -45,7 +44,6 @@
             <a href="#asosiy-loyiha" class="block px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white">Asosiy loyiha</a>
             <a href="#men-haqimda" class="block px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white">Men haqimda</a>
             <a href="#oilam" class="block px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white">Oilam</a>
-            <a href="#guruhdoshlarim" class="block px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white">Guruhdoshlarim</a>
             <a href="#aloqa" class="block px-3 py-2.5 rounded-xl bg-indigo-600 text-white text-center mt-2">Aloqa</a>
         </nav>
     </header>
@@ -54,17 +52,15 @@
 
         <!-- Men haqimda -->
         <section id="men-haqimda" class="py-12 md:py-20 scroll-mt-16">
-            <div class=" h-[500px] w-[1300px] bg-zinc-900/70 rounded-3xl border border-zinc-800 p-6 sm:p-10 md:p-12 shadow-2xl">
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+            <div class="w-full bg-zinc-900/80 rounded-3xl border border-zinc-800 p-6 sm:p-10 lg:p-12 shadow-2xl">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
                     <div class="md:col-span-5 flex justify-center">
-                        <div class="relative w-59 h-52 sm:w-64 sm:h-64 md:w-72 md:h-72">
-                            <img
-                                src="image/image copy.png"
-                                alt="Islom Baliaxmedov"
-                                onerror="this.src='https://placehold.co/600x600/18181b/a1a1aa?text=Mening+Rasmim'"
-                                class="w-[300px] h-[400px] object-cover rounded-3xl border border-zinc-700 shadow-2xl"
-                            >
-                        </div>
+                        <img
+                            src="image/image copy.png"
+                            alt="Islom Baliaxmedov"
+                            onerror="this.src='https://placehold.co/600x600/18181b/a1a1aa?text=Mening+Rasmim'"
+                            class="w-full max-w-[320px] aspect-[4/5] object-cover rounded-3xl border border-zinc-700 shadow-2xl"
+                        >
                     </div>
 
                     <div class="md:col-span-7 space-y-5 text-center md:text-left">
@@ -75,7 +71,7 @@
                             Salom, men <span class="text-indigo-400">Islom Baliaxmedov</span>
                         </h1>
                         <p class="text-zinc-300 text-base leading-relaxed">
-                            men toshkentda tugilgan man 2014-yil 15-noyabr mening loyiham <br> <strong class="text-white">Qora Do‘kon</strong> 
+                            Men Toshkentda tug‘ilganman (2014-yil 15-noyabr). Mening loyiham — <strong class="text-white">Qora Do‘kon</strong>.
                         </p>
                         <div class="flex flex-wrap justify-center md:justify-start gap-3 pt-2">
                             <a href="about.html" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition">
@@ -100,7 +96,7 @@
                     <h2 class="text-2xl sm:text-3xl font-bold text-white">Qora Do‘kon</h2>
                 </div>
                 <p class="text-zinc-400 text-sm max-w-sm">
-                    8 ta mahsulot, qidiruv, kategoriya filtri va savatchaga ega onlayn do‘kon (`about.html`).
+                    8 ta mahsulot, qidiruv, kategoriya filtri va savatchaga ega onlayn do‘kon (<code class="text-zinc-300">about.html</code>).
                 </p>
             </div>
 
@@ -118,7 +114,7 @@
                     <div class="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-center space-y-5">
                         <h3 class="text-2xl font-bold text-white">Qora Do‘kon</h3>
                         <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
-                            Qora (dark mode) uslubdagi onlayn do‘kon: kiyim, texnika va aksessuarlar katalogi, UZS narxlar, 1 000 000 so‘mdan yuqori buyurtmalarga bepul yetkazib berish va `localStorage` savatchasi.
+                            Qora (dark mode) uslubdagi onlayn do‘kon: kiyim, texnika va aksessuarlar katalogi, UZS narxlar, 1 000 000 so‘mdan yuqori buyurtmalarga bepul yetkazib berish va <code class="text-zinc-300">localStorage</code> savatchasi.
                         </p>
                         <div class="flex flex-wrap gap-2">
                             <span class="px-3 py-1 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-300 text-xs font-medium">HTML</span>
@@ -147,54 +143,27 @@
                 <h2 class="text-2xl sm:text-3xl font-bold text-white">Oilam</h2>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 ">
-                <div class="bg-zinc-900 rounded-2xl border border-zinc-800 overflow-hidden">
-                    <div class="aspect-square bg-zinc-950 overflow-hidden">
-                        <img src="image/image.png" alt="Otam" onerror="this.src='https://placehold.co/500x500/18181b/a1a1aa?text=Otam'" class="w-full h-full object-cover">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-zinc-900 rounded-3xl border border-zinc-800 overflow-hidden shadow-xl">
+                    <div class="aspect-[4/5] bg-zinc-950 overflow-hidden">
+                        <img src="image/image.png" alt="Dadam" onerror="this.src='https://placehold.co/600x750/18181b/a1a1aa?text=Dadam'" class="w-full h-full object-cover">
                     </div>
-                    <div class="p-4 text-center"><h3 class="font-bold text-white">Nodir Nosirov</h3><p class="text-sm text-emerald-400 font-medium mt-0.5">adam</p></div>
-                </div>
-                <div class="bg-zinc-900 rounded-2xl border border-zinc-800 overflow-hidden">
-                    <div class="aspect-square bg-zinc-950 overflow-hidden">
-                        <img src="image/image copy 2.png" alt="Onam" onerror="this.src='https://placehold.co/500x500/18181b/a1a1aa?text=Onam'" class="w-full h-full object-cover">
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold text-white">Nodir Nosirov</h3>
+                        <p class="text-sm text-emerald-400 font-medium mt-1">Dadam</p>
                     </div>
-                    <div class="p-4 text-center"><h3 class="font-bold text-white">Nosirova Nigora</h3><p class="text-sm text-emerald-400 font-medium mt-0.5">Onam</p></div>
                 </div>
-                <!-- <div class="bg-zinc-900 rounded-2xl border border-zinc-800 overflow-hidden">
-                    <div class="aspect-square bg-zinc-950 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=500&q=80" alt="Akam" onerror="this.src='https://placehold.co/500x500/18181b/a1a1aa?text=Akam'" class="w-full h-full object-cover">
+                <div class="bg-zinc-900 rounded-3xl border border-zinc-800 overflow-hidden shadow-xl">
+                    <div class="aspect-[4/5] bg-zinc-950 overflow-hidden">
+                        <img src="image/image copy 2.png" alt="Onam" onerror="this.src='https://placehold.co/600x750/18181b/a1a1aa?text=Onam'" class="w-full h-full object-cover">
                     </div>
-                    <div class="p-4 text-center"><h3 class="font-bold text-white">Jasur Karimov</h3><p class="text-sm text-emerald-400 font-medium mt-0.5">Akam</p></div>
-                </div>
-                <div class="bg-zinc-900 rounded-2xl border border-zinc-800 overflow-hidden">
-                    <div class="aspect-square bg-zinc-950 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&q=80" alt="Singlim" onerror="this.src='https://placehold.co/500x500/18181b/a1a1aa?text=Singlim'" class="w-full h-full object-cover">
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold text-white">Nosirova Nigora</h3>
+                        <p class="text-sm text-emerald-400 font-medium mt-1">Onam</p>
                     </div>
-                    <div class="p-4 text-center"><h3 class="font-bold text-white">Nilufar Karimova</h3><p class="text-sm text-emerald-400 font-medium mt-0.5">Singlim</p></div>
                 </div>
-            </div> -->
+            </div>
         </section>
-
-        <!-- Guruhdoshlarim -->
-        <!-- <section id="guruhdoshlarim" class="py-12 md:py-16 scroll-mt-16">
-            <div class="text-center max-w-xl mx-auto mb-10">
-                <span class="inline-block px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-semibold mb-3">
-                    Talabalik davrim
-                </span>
-                <h2 class="text-2xl sm:text-3xl font-bold text-white">Guruhdoshlarim</h2>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-                <div class="bg-zinc-900 rounded-2xl border border-zinc-800 overflow-hidden"><div class="aspect-square bg-zinc-950 overflow-hidden"><img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80" alt="Azizbek Toshmatov" onerror="this.src='https://placehold.co/400x400/18181b/a1a1aa?text=Azizbek'" class="w-full h-full object-cover"></div><div class="p-3.5 text-center"><h3 class="font-semibold text-white text-sm sm:text-base">Azizbek Toshmatov</h3></div></div>
-                <div class="bg-zinc-900 rounded-2xl border border-zinc-800 overflow-hidden"><div class="aspect-square bg-zinc-950 overflow-hidden"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" alt="Madina Alimova" onerror="this.src='https://placehold.co/400x400/18181b/a1a1aa?text=Madina'" class="w-full h-full object-cover"></div><div class="p-3.5 text-center"><h3 class="font-semibold text-white text-sm sm:text-base">Madina Alimova</h3></div></div>
-                <div class="bg-zinc-900 rounded-2xl border border-zinc-800 overflow-hidden"><div class="aspect-square bg-zinc-950 overflow-hidden"><img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=400&q=80" alt="Sardor Rahimov" onerror="this.src='https://placehold.co/400x400/18181b/a1a1aa?text=Sardor'" class="w-full h-full object-cover"></div><div class="p-3.5 text-center"><h3 class="font-semibold text-white text-sm sm:text-base">Sardor Rahimov</h3></div></div>
-                <div class="bg-zinc-900 rounded-2xl border border-zinc-800 overflow-hidden"><div class="aspect-square bg-zinc-950 overflow-hidden"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80" alt="Ziyoda Qodirova" onerror="this.src='https://placehold.co/400x400/18181b/a1a1aa?text=Ziyoda'" class="w-full h-full object-cover"></div><div class="p-3.5 text-center"><h3 class="font-semibold text-white text-sm sm:text-base">Ziyoda Qodirova</h3></div></div>
-                <div class="bg-zinc-900 rounded-2xl border border-zinc-800 overflow-hidden"><div class="aspect-square bg-zinc-950 overflow-hidden"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80" alt="Bekzod Nurmatov" onerror="this.src='https://placehold.co/400x400/18181b/a1a1aa?text=Bekzod'" class="w-full h-full object-cover"></div><div class="p-3.5 text-center"><h3 class="font-semibold text-white text-sm sm:text-base">Bekzod Nurmatov</h3></div></div>
-                <div class="bg-zinc-900 rounded-2xl border border-zinc-800 overflow-hidden"><div class="aspect-square bg-zinc-950 overflow-hidden"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Shahnoza Ismoilova" onerror="this.src='https://placehold.co/400x400/18181b/a1a1aa?text=Shahnoza'" class="w-full h-full object-cover"></div><div class="p-3.5 text-center"><h3 class="font-semibold text-white text-sm sm:text-base">Shahnoza Ismoilova</h3></div></div>
-                <div class="bg-zinc-900 rounded-2xl border border-zinc-800 overflow-hidden"><div class="aspect-square bg-zinc-950 overflow-hidden"><img src="https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=400&q=80" alt="Otabek Yuldashev" onerror="this.src='https://placehold.co/400x400/18181b/a1a1aa?text=Otabek'" class="w-full h-full object-cover"></div><div class="p-3.5 text-center"><h3 class="font-semibold text-white text-sm sm:text-base">Otabek Yuldashev</h3></div></div>
-                <div class="bg-zinc-900 rounded-2xl border border-zinc-800 overflow-hidden"><div class="aspect-square bg-zinc-950 overflow-hidden"><img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=400&q=80" alt="Gulnoza Sodiqova" onerror="this.src='https://placehold.co/400x400/18181b/a1a1aa?text=Gulnoza'" class="w-full h-full object-cover"></div><div class="p-3.5 text-center"><h3 class="font-semibold text-white text-sm sm:text-base">Gulnoza Sodiqova</h3></div></div>
-            </div>
-        </section> -->
 
     </main>
 
@@ -205,7 +174,7 @@
             <div class="flex flex-wrap justify-center gap-3 text-sm font-semibold">
                 <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white transition">Telegram</a>
                 <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-white transition">Instagram</a>
-                <a href="mailto:javohirnosirov516@gmail.com" class="px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 transition">example@gmail.com</a>
+                <a href="mailto:javohirnosirov516@gmail.com" class="px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 transition">javohirnosirov516@gmail.com</a>
                 <a href="about.html" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black transition">Qora Do‘kon</a>
             </div>
             <p class="text-xs sm:text-sm text-zinc-500">© 2026 Islom.uz — Barcha huquqlar himoyalangan.</p>
