@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qora Do‘kon — Islom.uz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } }
+            }
+        }
+    </script>
+</head>
+<body class="bg-black text-zinc-100 font-sans antialiased selection:bg-emerald-500 selection:text-black">
+
+    <header class="sticky top-0 z-50 bg-black/85 backdrop-blur-md border-b border-zinc-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+            <a href="index.html" class="text-lg font-bold tracking-tight text-white flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-xl bg-emerald-500 text-black flex items-center justify-center text-sm font-extrabold">Q</span>
+                <span>Qora <span class="text-emerald-400">Do‘kon</span></span>
+            </a>
+
+            <nav class="flex items-center gap-2 text-sm font-medium">
+                <a href="index.html" class="px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-zinc-900 transition">Portfolio (index.html)</a>
+                <button id="cartBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-semibold transition">
+                    Savatcha (<span id="cartCount">0</span>)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-semibold mb-2">
+                    Asosiy loyiha
+                </span>
+                <h1 class="text-3xl font-extrabold text-white">Qora Do‘kon</h1>
+                <p class="text-zinc-400 text-sm mt-1">1 000 000 so‘mdan yuqori buyurtmalarga yetkazib berish bepul.</p>
+            </div>
+            <input id="searchInput" type="search" placeholder="Mahsulot qidirish..." class="px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500">
+        </div>
+
+        <div id="categoryTabs" class="flex flex-wrap gap-2 mb-6"></div>
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </main>
+
+    <aside id="cartDrawer" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex justify-end">
+        <div class="w-full max-w-md bg-zinc-950 border-l border-zinc-800 h-full flex flex-col">
+            <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
+                <h2 class="text-lg font-bold text-white">Savatcha</h2>
+                <button id="closeCartBtn" type="button" class="px-3 py-1.5 rounded-lg bg-zinc-900 text-zinc-300 hover:text-white text-sm">Yopish</button>
+            </div>
+            <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+            <div class="p-5 border-t border-zinc-800 space-y-3 bg-zinc-900/50">
+                <div class="flex justify-between text-sm text-zinc-400">
+                    <span>Yetkazib berish</span>
+                    <span id="deliveryText">35 000 so‘m</span>
+                </div>
+                <div class="flex justify-between text-base font-bold text-white">
+                    <span>Jami</span>
+                    <span id="totalText">0 so‘m</span>
+                </div>
+                <button id="checkoutBtn" type="button" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-sm transition">
+                    Buyurtma berish
+                </button>
+                <div id="orderReceipt" class="hidden p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs"></div>
+            </div>
+        </div>
+    </aside>
+
+    <footer class="bg-zinc-950 border-t border-zinc-800 mt-14 py-8 text-center text-xs text-zinc-500">
+        © 2026 Qora Do‘kon — <a href="index.html" class="text-emerald-400 hover:underline">Portfolioga qaytish</a>
+    </footer>
+
+    <script>
+        const PRODUCTS = [
+            { id: 1, name: 'Qora Hoodie', category: 'Kiyim', price: 320000, img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80' },
+            { id: 2, name: 'Mexanik Klaviatura', category: 'Texnika', price: 740000, img: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80' },
+            { id: 3, name: 'Simsiz Quloqchin', category: 'Texnika', price: 590000, img: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80' },
+            { id: 4, name: 'Minimal Ryukzak', category: 'Aksessuar', price: 380000, img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80' },
+            { id: 5, name: 'Oversize Futbolka', category: 'Kiyim', price: 185000, img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80' },
+            { id: 6, name: 'Simsiz Sichqoncha', category: 'Texnika', price: 245000, img: 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=600&q=80' },
+            { id: 7, name: 'Aqlli Soat', category: 'Texnika', price: 890000, img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80' },
+            { id: 8, name: 'Termos Krujka', category: 'Aksessuar', price: 165000, img: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=600&q=80' }
+        ];
+        const CATEGORIES = ['Barchasi', 'Kiyim', 'Texnika', 'Aksessuar'];
+        const STORAGE_KEY = 'qora_dokon_cart_v1';
+
+        let activeCat = 'Barchasi';
+        let cart = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+        const formatUZS = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' so‘m';
+        const saveCart = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+
+        function renderTabs() {
+            const el = document.getElementById('categoryTabs');
+            el.innerHTML = CATEGORIES.map(cat => `
+                <button data-cat="${cat}" class="cat-btn px-4 py-1.5 rounded-xl text-xs font-semibold border transition ${
+                    cat === activeCat ? 'bg-emerald-500 text-black border-emerald-500' : 'bg-zinc-900 text-zinc-400 border-zinc-800 hover:text-white'
+                }">${cat}</button>
+            `).join('');
+            el.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => { activeCat = btn.dataset.cat; renderTabs(); renderProducts(); });
+            });
+        }
+
+        function renderProducts() {
+            const q = document.getElementById('searchInput').value.trim().toLowerCase();
+            const list = PRODUCTS.filter(p => (activeCat === 'Barchasi' || p.category === activeCat) && p.name.toLowerCase().includes(q));
+            document.getElementById('productGrid').innerHTML = list.map(p => `
+                <article class="bg-zinc-900 rounded-2xl border border-zinc-800 overflow-hidden flex flex-col">
+                    <img src="${p.img}" alt="${p.name}" onerror="this.src='https://placehold.co/600x400/18181b/a1a1aa?text=Mahsulot'" class="h-44 w-full object-cover bg-zinc-950">
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] text-emerald-400 font-semibold">${p.category}</span>
+                            <h3 class="font-bold text-white mt-0.5">${p.name}</h3>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-bold text-amber-300">${formatUZS(p.price)}</span>
+                            <button data-add="${p.id}" class="add-btn px-3 py-1.5 rounded-lg bg-white hover:bg-zinc-200 text-black text-xs font-bold">Qo‘shish</button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            document.querySelectorAll('.add-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = Number(btn.dataset.add);
+                    const found = cart.find(i => i.id === id);
+                    if (found) found.qty += 1; else cart.push({ id, qty: 1 });
+                    saveCart();
+                    renderCart();
+                });
+            });
+        }
+
+        function renderCart() {
+            const count = cart.reduce((s, i) => s + i.qty, 0);
+            document.getElementById('cartCount').textContent = count;
+            const wrap = document.getElementById('cartItems');
+
+            if (!cart.length) {
+                wrap.innerHTML = '<p class="text-zinc-500 text-sm text-center py-10">Savatcha bo‘sh.</p>';
+                document.getElementById('deliveryText').textContent = '0 so‘m';
+                document.getElementById('totalText').textContent = '0 so‘m';
+                return;
+            }
+
+            let subtotal = 0;
+            wrap.innerHTML = cart.map(item => {
+                const p = PRODUCTS.find(x => x.id === item.id);
+                subtotal += p.price * item.qty;
+                return `
+                    <div class="flex items-center justify-between gap-3 bg-zinc-900 border border-zinc-800 rounded-xl p-3">
+                        <div>
+                            <p class="text-sm font-semibold text-white">${p.name}</p>
+                            <p class="text-xs text-zinc-400">${formatUZS(p.price)} × ${item.qty}</p>
+                        </div>
+                        <button data-del="${p.id}" class="del-btn px-2.5 py-1 rounded-lg bg-zinc-800 text-xs text-rose-300">O‘chirish</button>
+                    </div>
+                `;
+            }).join('');
+
+            wrap.querySelectorAll('.del-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    cart = cart.filter(i => i.id !== Number(btn.dataset.del));
+                    saveCart();
+                    renderCart();
+                });
+            });
+
+            const delivery = subtotal >= 1000000 ? 0 : 35000;
+            document.getElementById('deliveryText').textContent = delivery === 0 ? 'Bepul' : formatUZS(delivery);
+            document.getElementById('totalText').textContent = formatUZS(subtotal + delivery);
+        }
+
+        const drawer = document.getElementById('cartDrawer');
+        document.getElementById('cartBtn').addEventListener('click', () => drawer.classList.remove('hidden'));
+        document.getElementById('closeCartBtn').addEventListener('click', () => drawer.classList.add('hidden'));
+        document.getElementById('searchInput').addEventListener('input', renderProducts);
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            if (!cart.length) return;
+            const receipt = document.getElementById('orderReceipt');
+            receipt.textContent = 'Buyurtma qabul qilindi! Tez orada bog‘lanamiz.';
+            receipt.classList.remove('hidden');
+            cart = [];
+            saveCart();
+            renderCart();
+        });
+
+        renderTabs();
+        renderProducts();
+        renderCart();
+    </script>
+</body>
+</html>
