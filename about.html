@@ -1,202 +1,411 @@
 <!DOCTYPE html>
-<html lang="uz" class="scroll-smooth">
+<html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Qora Do‘kon — Islom.uz</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <title>Travel Beyond Earth</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #03050a;
+      color: white;
+      font-family: sans-serif;
+    }
+
+    .hero {
+      background-image: url("images/astronaut-planetary-system-space-suit-space-travel-stars-3840x2400-2465_-_Copy-ai-brush-removebg-3vnn8n7h 1.png");
+      background-size: cover;
+      background-position: center;
+      height: 100vh;
+    }
+
+    /* Menyu va filtr hover///
+ */
+    nav a,
+    .team-list a {
+      transition: color 0.25s ease, padding-left 0.25s ease;
+    }
+
+    nav a:hover {
+      color: #22d3ee;
+    }
+
+    .team-list a:hover {
+      color: #ffffff;
+      padding-left: 6px;
+    }
+
+    /* Tugmalar hover */
+    .btn {
+      background-color: #0891b2;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .btn:hover {
+      background-color: #06b6d4;
+      transform: scale(1.04);
+    }
+
+    .btn-outline,
+    .read-more {
+      border: 1px solid #22d3ee;
+      color: #22d3ee;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-outline:hover,
+    .read-more:hover {
+      background-color: #22d3ee;
+      color: #03050a;
+    }
+
+    /* Karta rasmlari hover */
+    .offer-card img,
+    .video-card img {
+      transition: transform 0.4s ease;
+    }
+
+    .offer-card:hover img,
+    .video-card:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Forma fokus */
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #22d3ee;
+    }
+  </style>
 </head>
-<body class="bg-black text-zinc-100 font-sans antialiased selection:bg-emerald-500 selection:text-black">
 
-    <header class="sticky top-0 z-50 bg-black/85 backdrop-blur-md border-b border-zinc-800">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
-            <a href="index.html" class="text-lg font-bold tracking-tight text-white flex items-center gap-2.5">
-                <span class="w-8 h-8 rounded-xl bg-emerald-500 text-black flex items-center justify-center text-sm font-extrabold">Q</span>
-                <span>Qora <span class="text-emerald-400">Do‘kon</span></span>
-            </a>
+<body>
 
-            <nav class="flex items-center gap-2 text-sm font-medium">
-                <a href="index.html" class="px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-zinc-900 transition">Portfolio (index.html)</a>
-                <button id="cartBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-semibold transition">
-                    Savatcha (<span id="cartCount">0</span>)
-                </button>
-            </nav>
-        </div>
+  <!-- 1. HERO -->
+  <section id="home" class="hero flex flex-col">
+    <header class="p-6">
+      <nav class="w-[1200px] mx-auto flex justify-between items-center">
+        <img src="logo.png" alt="Travel Beyond Earth logotipi" class="w-32" />
+
+        <ul class="flex gap-8 items-center text-sm">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#explore">Explore</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li>
+            <a href="#contact" class="btn px-6 py-2 rounded-full inline-block">Book Trip</a>
+          </li>
+        </ul>
+      </nav>
     </header>
 
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+    <div class="flex-1 flex items-center justify-center">
+      <h1 class="text-6xl font-light">Travel Beyond Earth</h1>
+    </div>
+  </section>
+
+  <!-- 2. TAKE OFF -->
+  <section id="about" class="w-[1200px] mx-auto py-20 px-6 flex items-center justify-between gap-10">
+    <div class="w-1/2">
+      <h2 class="text-5xl font-light mb-6">Take Off Into the Stars</h2>
+      <p class="text-gray-300 text-sm mb-8">
+        Forem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis
+        molestie, dictum est a, mattis tellus. Sed dignissim, metus nec fringilla
+        accumsan, risus sem sollicitudin lacus, ut interdum tellus elit sed risus.
+        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Odit accusamus, exercitationem reprehenderit magnam
+        earum quidem labore? Excepturi voluptatum asperiores placeat maxime, id, assumenda dolorem accusantium
+        exercitationem quam voluptate, facilis quisquam. Lorem, ipsum dolor sit amet consectetur adipisicing elit.
+        Reprehenderit, quasi.
+      </p>
+
+      <div class="flex gap-4">
+        <button class="btn-outline px-8 py-2 rounded-full">Details</button>
+        <button class="btn px-8 py-2 rounded-full">Launch</button>
+      </div>
+    </div>
+
+    <img src="images/Group 1514.png" alt="Koinotdagi sayyoralar jamlanmasi" class="w-[450px]" />
+  </section>
+
+  <!-- 3. FEATURES -->
+  <section class="w-[1200px] mx-auto py-20 px-6 grid grid-cols-4 gap-8">
+    <div>
+      <img src="images/hugeicons_astronaut-02.png" alt="Astronavt ikonkasi" class="h-12 mb-3" />
+      <h3 class="text-xl mb-2">Lorem ipsum dolor</h3>
+      <p class="text-gray-400 text-sm">Lorem ipsum dolor sit amet consectetur.</p>
+    </div>
+
+    <div>
+      <img src="images/Vector (4).png" alt="Kosmik afzallik ikonkasi" class="h-12 mb-3" />
+      <h3 class="text-xl mb-2">Lorem ipsum dolor</h3>
+      <p class="text-gray-400 text-sm">Lorem ipsum dolor sit amet consectetur.</p>
+    </div>
+
+    <div>
+      <img src="images/Group 1518.png" alt="Parvoz tizimi ikonkasi" class="h-12 mb-3" />
+      <h3 class="text-xl mb-2">Lorem ipsum dolor</h3>
+      <p class="text-gray-400 text-sm">Lorem ipsum dolor sit amet consectetur.</p>
+    </div>
+
+    <div>
+      <img src="images/Vector (1).png" alt="Xavfsizlik ikonkasi" class="h-12 mb-3" />
+      <h3 class="text-xl mb-2">Lorem ipsum dolor</h3>
+      <p class="text-gray-400 text-sm">Lorem ipsum dolor sit amet consectetur.</p>
+    </div>
+  </section>
+
+  <!-- 4. TEAM -->
+  <section class="w-[1200px] mx-auto py-20 px-6">
+    <h2 class="text-4xl font-light mb-10">
+      The Astronauts of Our Adventure:<br />
+      Meet the Team
+    </h2>
+
+    <div class="flex gap-8">
+      <ul class="team-list w-44 text-sm space-y-3 text-gray-300">
+        <li><a href="#" class="text-cyan-400">All</a></li>
+        <li><a href="#">Zylaran Vexor</a></li>
+        <li><a href="#">Threxis N'alor</a></li>
+        <li><a href="#">Xylozar K'thar</a></li>
+        <li><a href="#">Virok Tal'mor</a></li>
+        <li><a href="#">Zarathis Or'dan</a></li>
+        <li><a href="#">Ilithra Velon</a></li>
+      </ul>
+
+      <div class="flex-1 grid grid-cols-4 gap-6 text-center">
+        <div>
+          <img src="images/image.png" alt="Zylaran Vexor portreti" class="w-full h-60 object-cover rounded-xl mb-3" />
+          <h3 class="text-sm">Zylaran Vexor</h3>
+          <p class="text-xs text-gray-400">Galactic Travel Director</p>
+        </div>
+
+        <div>
+          <img src="images/image (1).png" alt="Threxis N'alor portreti"
+            class="w-full h-60 object-cover rounded-xl mb-3" />
+          <h3 class="text-sm">Threxis N'alor</h3>
+          <p class="text-xs text-gray-400">Zero Gravity Specialist</p>
+        </div>
+
+        <div>
+          <img src="images/image (2).png" alt="Xylozar K'thar portreti"
+            class="w-full h-60 object-cover rounded-xl mb-3" />
+          <h3 class="text-sm">Xylozar K'thar</h3>
+          <p class="text-xs text-gray-400">Cosmic Expedition Leader</p>
+        </div>
+
+        <div>
+          <img src="images/image (3).png" alt="Virok Tal'mor portreti"
+            class="w-full h-60 object-cover rounded-xl mb-3" />
+          <h3 class="text-sm">Virok Tal'mor</h3>
+          <p class="text-xs text-gray-400">Celestial Events Coordinator</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. BEST OFFERS -->
+  <section id="explore" class="w-[1200px] mx-auto py-20 px-6">
+    <p class="text-cyan-400 text-xs uppercase mb-2">Best Offers</p>
+    <h2 class="text-3xl font-light mb-8">Explore Our Cosmic Adventures</h2>
+
+    <div class="flex gap-5 mb-5">
+      <div class="offer-card relative w-2/3 h-72 rounded-xl overflow-hidden">
+        <img src="image copy.png" alt="Suborbital Flight kapsulasi"
+          class="absolute inset-0 w-full h-full object-cover" />
+        <div class="relative z-10 h-full flex items-end">
+          <div class="w-full p-4 bg-black/60">
+            <p class="text-sm">Suborbital Flight</p>
+            <p class="text-2xl font-bold">$500,000 <span class="text-xs text-cyan-400">1 hour</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="offer-card relative w-1/3 h-72 rounded-xl overflow-hidden">
+        <img src="images/Rectangle 5763.png" alt="Orbital Adventure ko'rinishi"
+          class="absolute inset-0 w-full h-full object-cover" />
+        <div class="relative z-10 h-full flex items-end">
+          <div class="w-full p-4 bg-black/60">
+            <p class="text-sm">Orbital Adventure</p>
+            <p class="text-2xl font-bold">$2,000,000 <span class="text-xs text-cyan-400">3 days</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-3 gap-5">
+      <div class="offer-card relative h-72 rounded-xl overflow-hidden">
+        <img src="images/Rectangle 5763 (1).png" alt="Oyga qo'nish manzarasi"
+          class="absolute inset-0 w-full h-full object-cover" />
+        <div class="relative z-10 h-full flex items-end">
+          <div class="w-full p-4 bg-black/60">
+            <p class="text-sm">Moon Landing</p>
+            <p class="text-2xl font-bold">$5,000,000 <span class="text-xs text-cyan-400">7 days</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="offer-card relative h-72 rounded-xl overflow-hidden">
+        <img src="images/Rectangle 5763 (2).png" alt="Asteroid kamaridagi sayohat"
+          class="absolute inset-0 w-full h-full object-cover" />
+        <div class="relative z-10 h-full flex items-end">
+          <div class="w-full p-4 bg-black/60">
+            <p class="text-sm">Asteroid Belt Adventure</p>
+            <p class="text-2xl font-bold">$9,000,000 <span class="text-xs text-cyan-400">8 days</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="offer-card relative h-72 rounded-xl overflow-hidden">
+        <img src="images/Rectangle 5763 (3).png" alt="Kometa ortidan ekspeditsiya"
+          class="absolute inset-0 w-full h-full object-cover" />
+        <div class="relative z-10 h-full flex items-end">
+          <div class="w-full p-4 bg-black/60">
+            <p class="text-sm">Comet Chase Expedition</p>
+            <p class="text-2xl font-bold">$12,000,000 <span class="text-xs text-cyan-400">12 days</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. COSMIC ESSENTIALS -->
+  <section class="w-[1200px] mx-auto py-20 px-6 space-y-20">
+    <div class="flex items-center gap-12">
+      <div class="w-1/2 flex justify-center">
+        <img
+          src="images/astronaut-galaxy-space-suit-dream-triangle-butterflies-3840x2160-8085-removebg-preview (1) 2.png"
+          alt="Galaktikadagi astronavt" class="w-72 h-72 object-cover rounded-full border-4 border-cyan-400" />
+      </div>
+      <div class="w-1/2">
+        <p class="text-cyan-400 text-xs uppercase mb-2">01 — Cosmic Essentials</p>
+        <h2 class="text-4xl font-light mb-4">Choose Your Space Adventure!</h2>
+        <p class="text-gray-300 text-sm mb-6">
+          Forem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis
+          tellus.
+        </p>
+        <a href="#" class="read-more px-5 py-2 rounded-full text-xs">Read more →</a>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-12">
+      <div class="w-1/2">
+        <p class="text-cyan-400 text-xs uppercase mb-2">02 — Cosmic Essentials</p>
+        <h2 class="text-4xl font-light mb-4">Prepare for Launch!</h2>
+        <p class="text-gray-300 text-sm mb-6">
+          Porem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis
+          tellus.
+        </p>
+        <a href="#" class="read-more px-5 py-2 rounded-full text-xs">Read more →</a>
+      </div>
+      <div class="w-1/2 flex justify-center">
+        <img src="images/02222_transparent_Craiyon 1.png" alt="Parvozga tayyorgarlik tasviri"
+          class="w-72 h-72 object-cover rounded-full border-4 border-cyan-400" />
+      </div>
+    </div>
+
+    <div class="flex items-center gap-12">
+      <div class="w-1/2 flex justify-center">
+        <img src="images/IMG_5149-removebg-preview 1.png" alt="Kosmosga ko'tarilish tasviri"
+          class="w-72 h-72 object-cover rounded-full border-4 border-cyan-400" />
+      </div>
+      <div class="w-1/2">
+        <p class="text-cyan-400 text-xs uppercase mb-2">03 — Cosmic Essentials</p>
+        <h2 class="text-4xl font-light mb-4">Blast Off and Explore the Cosmos</h2>
+        <p class="text-gray-300 text-sm">
+          Porem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis
+          tellus.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. VIDEO GUIDE -->
+  <section id="blog" class="w-[1200px] mx-auto py-20 px-6">
+    <h2 class="text-4xl font-light mb-10">
+      A Visual Guide to Cosmic<br />
+      Exploration
+    </h2>
+
+    <div class="space-y-6">
+      <a href="#" class="video-card relative block h-60 rounded-xl overflow-hidden border border-gray-700">
+        <img src="images/Sub Container.png" alt="Kosmik turizm kelajagi videosi muqovasi"
+          class="absolute inset-0 w-full h-full object-cover" />
+        <div class="relative z-10 h-full flex items-end">
+          <div class="w-full p-5 bg-black/70 flex justify-between items-center">
             <div>
-                <span class="inline-block px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-semibold mb-2">
-                    Asosiy loyiha
-                </span>
-                <h1 class="text-3xl font-extrabold text-white">Qora Do‘kon</h1>
-                <p class="text-zinc-400 text-sm mt-1">1 000 000 so‘mdan yuqori buyurtmalarga yetkazib berish bepul.</p>
+              <h3 class="text-base">The Future of Space Tourism: What to Expect</h3>
+              <p class="text-xs text-gray-300">Morem ipsum dolor sit amet, consectetur adipiscing elit.</p>
             </div>
-            <input id="searchInput" type="search" placeholder="Mahsulot qidirish..." class="px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500">
+            <span class="text-xs text-gray-300">2.30 min</span>
+          </div>
         </div>
+      </a>
 
-        <div id="categoryTabs" class="flex flex-wrap gap-2 mb-6"></div>
-        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
-    </main>
-
-    <aside id="cartDrawer" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex justify-end">
-        <div class="w-full max-w-md bg-zinc-950 border-l border-zinc-800 h-full flex flex-col">
-            <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
-                <h2 class="text-lg font-bold text-white">Savatcha</h2>
-                <button id="closeCartBtn" type="button" class="px-3 py-1.5 rounded-lg bg-zinc-900 text-zinc-300 hover:text-white text-sm">Yopish</button>
+      <a href="#" class="video-card relative block h-60 rounded-xl overflow-hidden border border-gray-700">
+        <img src="images/Sub Container (1).png" alt="Koinotdagi 10 manzil videosi muqovasi"
+          class="absolute inset-0 w-full h-full object-cover" />
+        <div class="relative z-10 h-full flex items-end">
+          <div class="w-full p-5 bg-black/70 flex justify-between items-center">
+            <div>
+              <h3 class="text-base">Top 10 Destinations in the Cosmos You Must Visit</h3>
+              <p class="text-xs text-gray-300">Porem ipsum dolor sit amet, consectetur adipiscing elit.</p>
             </div>
-            <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
-            <div class="p-5 border-t border-zinc-800 space-y-3 bg-zinc-900/50">
-                <div class="flex justify-between text-sm text-zinc-400">
-                    <span>Yetkazib berish</span>
-                    <span id="deliveryText">35 000 so‘m</span>
-                </div>
-                <div class="flex justify-between text-base font-bold text-white">
-                    <span>Jami</span>
-                    <span id="totalText">0 so‘m</span>
-                </div>
-                <button id="checkoutBtn" type="button" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-sm transition">
-                    Buyurtma berish
-                </button>
-                <div id="orderReceipt" class="hidden p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs"></div>
-            </div>
+            <span class="text-xs text-gray-300">4.30 min</span>
+          </div>
         </div>
-    </aside>
+      </a>
 
-    <footer class="bg-zinc-950 border-t border-zinc-800 mt-14 py-8 text-center text-xs text-zinc-500">
-        © 2026 Qora Do‘kon — <a href="index.html" class="text-emerald-400 hover:underline">Portfolioga qaytish</a>
-    </footer>
+      <a href="#" class="video-card relative block h-60 rounded-xl overflow-hidden border border-gray-700">
+        <img src="images/Sub Container (2).png" alt="Kosmik sayohat xavfsizligi videosi muqovasi"
+          class="absolute inset-0 w-full h-full object-cover" />
+        <div class="relative z-10 h-full flex items-end">
+          <div class="w-full p-5 bg-black/70 flex justify-between items-center">
+            <div>
+              <h3 class="text-base">The Science Behind Space Travel: How We Make It Safe</h3>
+              <p class="text-xs text-gray-300">Morem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            </div>
+            <span class="text-xs text-gray-300">5.30 min</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
 
-    <script>
-        const PRODUCTS = [
-            { id: 1, name: 'Qora Hoodie', category: 'Kiyim', price: 320000, img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80' },
-            { id: 2, name: 'Mexanik Klaviatura', category: 'Texnika', price: 740000, img: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80' },
-            { id: 3, name: 'Simsiz Quloqchin', category: 'Texnika', price: 590000, img: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80' },
-            { id: 4, name: 'Minimal Ryukzak', category: 'Aksessuar', price: 380000, img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80' },
-            { id: 5, name: 'Oversize Futbolka', category: 'Kiyim', price: 185000, img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80' },
-            { id: 6, name: 'Simsiz Sichqoncha', category: 'Texnika', price: 245000, img: 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=600&q=80' },
-            { id: 7, name: 'Aqlli Soat', category: 'Texnika', price: 890000, img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80' },
-            { id: 8, name: 'Termos Krujka', category: 'Aksessuar', price: 165000, img: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=600&q=80' }
-        ];
-        const CATEGORIES = ['Barchasi', 'Kiyim', 'Texnika', 'Aksessuar'];
-        const STORAGE_KEY = 'qora_dokon_cart_v1';
+  <!-- 8. BOOKING FORM -->
+  <section id="contact" class="w-[1200px] mx-auto py-20 px-6 flex items-center gap-12">
+    <div class="w-1/2">
+      <h2 class="text-4xl font-light mb-6">Book Your Cosmic Journey Now</h2>
+      <p class="text-xs text-gray-300 mb-4">Traveler Details:</p>
 
-        let activeCat = 'Barchasi';
-        let cart = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      <form class="space-y-4">
+        <input type="text" placeholder="Full Name"
+          class="w-full p-3 rounded-full bg-gray-900 border border-gray-600 text-sm" />
+        <input type="text" placeholder="Contact info"
+          class="w-full p-3 rounded-full bg-gray-900 border border-gray-600 text-sm" />
+        <input type="text" placeholder="Destination"
+          class="w-full p-3 rounded-full bg-gray-900 border border-gray-600 text-sm" />
+        <input type="number" min="1" placeholder="Number of passengers"
+          class="w-full p-3 rounded-full bg-gray-900 border border-gray-600 text-sm" />
+        <textarea rows="4" placeholder="Special Requests"
+          class="w-full p-4 rounded-xl bg-gray-900 border border-gray-600 text-sm"></textarea>
 
-        const formatUZS = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' so‘m';
-        const saveCart = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+        <button type="submit" class="btn w-full py-3 rounded-full text-sm">Contact me</button>
+      </form>
+    </div>
 
-        function renderTabs() {
-            const el = document.getElementById('categoryTabs');
-            el.innerHTML = CATEGORIES.map(cat => `
-                <button data-cat="${cat}" class="cat-btn px-4 py-1.5 rounded-xl text-xs font-semibold border transition ${
-                    cat === activeCat ? 'bg-emerald-500 text-black border-emerald-500' : 'bg-zinc-900 text-zinc-400 border-zinc-800 hover:text-white'
-                }">${cat}</button>
-            `).join('');
-            el.querySelectorAll('.cat-btn').forEach(btn => {
-                btn.addEventListener('click', () => { activeCat = btn.dataset.cat; renderTabs(); renderProducts(); });
-            });
-        }
+    <div class="w-1/2 flex justify-center">
+      <img src="images/moon.png" alt="Kosmik sayohat oy illyustratsiyasi" class="max-w-[809px]" />
+    </div>
+  </section>
 
-        function renderProducts() {
-            const q = document.getElementById('searchInput').value.trim().toLowerCase();
-            const list = PRODUCTS.filter(p => (activeCat === 'Barchasi' || p.category === activeCat) && p.name.toLowerCase().includes(q));
-            document.getElementById('productGrid').innerHTML = list.map(p => `
-                <article class="bg-zinc-900 rounded-2xl border border-zinc-800 overflow-hidden flex flex-col">
-                    <img src="${p.img}" alt="${p.name}" onerror="this.src='https://placehold.co/600x400/18181b/a1a1aa?text=Mahsulot'" class="h-44 w-full object-cover bg-zinc-950">
-                    <div class="p-4 flex-1 flex flex-col justify-between gap-3">
-                        <div>
-                            <span class="text-[11px] text-emerald-400 font-semibold">${p.category}</span>
-                            <h3 class="font-bold text-white mt-0.5">${p.name}</h3>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm font-bold text-amber-300">${formatUZS(p.price)}</span>
-                            <button data-add="${p.id}" class="add-btn px-3 py-1.5 rounded-lg bg-white hover:bg-zinc-200 text-black text-xs font-bold">Qo‘shish</button>
-                        </div>
-                    </div>
-                </article>
-            `).join('');
-
-            document.querySelectorAll('.add-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const id = Number(btn.dataset.add);
-                    const found = cart.find(i => i.id === id);
-                    if (found) found.qty += 1; else cart.push({ id, qty: 1 });
-                    saveCart();
-                    renderCart();
-                });
-            });
-        }
-
-        function renderCart() {
-            const count = cart.reduce((s, i) => s + i.qty, 0);
-            document.getElementById('cartCount').textContent = count;
-            const wrap = document.getElementById('cartItems');
-
-            if (!cart.length) {
-                wrap.innerHTML = '<p class="text-zinc-500 text-sm text-center py-10">Savatcha bo‘sh.</p>';
-                document.getElementById('deliveryText').textContent = '0 so‘m';
-                document.getElementById('totalText').textContent = '0 so‘m';
-                return;
-            }
-
-            let subtotal = 0;
-            wrap.innerHTML = cart.map(item => {
-                const p = PRODUCTS.find(x => x.id === item.id);
-                subtotal += p.price * item.qty;
-                return `
-                    <div class="flex items-center justify-between gap-3 bg-zinc-900 border border-zinc-800 rounded-xl p-3">
-                        <div>
-                            <p class="text-sm font-semibold text-white">${p.name}</p>
-                            <p class="text-xs text-zinc-400">${formatUZS(p.price)} × ${item.qty}</p>
-                        </div>
-                        <button data-del="${p.id}" class="del-btn px-2.5 py-1 rounded-lg bg-zinc-800 text-xs text-rose-300">O‘chirish</button>
-                    </div>
-                `;
-            }).join('');
-
-            wrap.querySelectorAll('.del-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    cart = cart.filter(i => i.id !== Number(btn.dataset.del));
-                    saveCart();
-                    renderCart();
-                });
-            });
-
-            const delivery = subtotal >= 1000000 ? 0 : 35000;
-            document.getElementById('deliveryText').textContent = delivery === 0 ? 'Bepul' : formatUZS(delivery);
-            document.getElementById('totalText').textContent = formatUZS(subtotal + delivery);
-        }
-
-        const drawer = document.getElementById('cartDrawer');
-        document.getElementById('cartBtn').addEventListener('click', () => drawer.classList.remove('hidden'));
-        document.getElementById('closeCartBtn').addEventListener('click', () => drawer.classList.add('hidden'));
-        document.getElementById('searchInput').addEventListener('input', renderProducts);
-        document.getElementById('checkoutBtn').addEventListener('click', () => {
-            if (!cart.length) return;
-            const receipt = document.getElementById('orderReceipt');
-            receipt.textContent = 'Buyurtma qabul qilindi! Tez orada bog‘lanamiz.';
-            receipt.classList.remove('hidden');
-            cart = [];
-            saveCart();
-            renderCart();
-        });
-
-        renderTabs();
-        renderProducts();
-        renderCart();
-    </script>
 </body>
+
 </html>
